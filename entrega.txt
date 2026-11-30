@@ -1,0 +1,5 @@
+Proyecto: todolist-proyecto
+Autor: Nicolás Sierra Bermudez
+
+Repositorio: https://github.com/NicolasSierraBermudez/todolist-proyecto
+Hash del último commit: 1bfe143c70722880a3424ceea9bde97ca8ef580f
