@@ -1,6 +1,6 @@
 # todolist — API REST de Pedidos
 
-API REST desarrollada con **Spring Boot** para la gestión de **categorías, productos y pedidos**, con autenticación y autorización mediante **JWT**. Los pedidos toman los precios directamente del catálogo y el servidor calcula subtotal, descuento (10 % para usuarios VIP) y total. La documentación interactiva de la API está disponible con **Swagger UI**.
+API REST desarrollada con **Spring Boot** para la gestión de **categorías, productos y pedidos**, con autenticación y autorización mediante **JWT**. Los pedidos toman los precios directamente del catálogo y el servidor calcula subtotal, descuento (10 % para usuarios VIP) y total. La documentación interactiva de la API está disponible con **Swagger UI**, y el proyecto incluye un **frontend web** en HTML + CSS + JavaScript (carpeta `frontend/`).
 
 ---
 
@@ -16,6 +16,7 @@ API REST desarrollada con **Spring Boot** para la gestión de **categorías, pro
 | **springdoc-openapi (Swagger UI)** | Documentación de la API |
 | **Lombok** | Reducción de código repetitivo |
 | **JUnit 5 + MockMvc + H2** | Tests de integración (sin necesidad de BD real) |
+| **HTML5 + CSS3 + JavaScript (vanilla)** | Frontend web que consume la API con `fetch` |
 
 ---
 
@@ -25,6 +26,10 @@ API REST desarrollada con **Spring Boot** para la gestión de **categorías, pro
 todolist/
 ├── build.gradle / settings.gradle / gradlew
 ├── .env.example                      # Plantilla de variables de entorno
+├── frontend/                         # Interfaz web (HTML + CSS + JavaScript)
+│   ├── index.html                    # Login/registro, navegación y secciones
+│   ├── style.css                     # Estilos
+│   └── app.js                        # Lógica: fetch a la API, JWT en localStorage
 └── src/
     ├── main/
     │   ├── java/cp/campus/todolist/
@@ -113,6 +118,44 @@ java -jar build/libs/todolist-0.0.1-SNAPSHOT.jar
 - OpenAPI JSON: `http://localhost:8080/v3/api-docs`
 
 Haz login, copia el `accessToken` y pégalo en el botón **Authorize** (esquema `bearerAuth`).
+
+---
+
+## Frontend (carpeta `frontend/`)
+
+Interfaz web hecha con **HTML, CSS y JavaScript puro** (sin frameworks ni dependencias) que consume esta API.
+
+### Funcionalidades
+
+- **Login y registro** de usuarios; el token JWT se guarda en `localStorage` y la sesión se mantiene al recargar la página (expira según `TIME_EXPIRATION`).
+- Las secciones se **muestran u ocultan** según haya sesión iniciada, y los controles de administración (crear, editar, eliminar) solo aparecen para el rol `ADMIN` (leído del token).
+- **Categorías:** listar, crear, editar y eliminar.
+- **Productos:** listar con su categoría, filtrar por categoría, crear, editar y eliminar.
+- **Pedidos:** armar un pedido seleccionando productos y cantidades, confirmar y ver el detalle (subtotal, descuento y total que calcula el servidor). El `CLIENTE` ve *sus* pedidos y el `ADMIN` ve todos y puede eliminarlos.
+- Los errores de la API (`ProblemDetail`) se muestran como mensajes legibles (por ejemplo, el `409` al borrar una categoría con productos).
+
+### Cómo usarlo
+
+1. Arranca el backend (`./gradlew bootRun`, puerto `8080`).
+2. Sirve la carpeta `frontend/` con cualquier servidor estático, por ejemplo:
+   ```bash
+   cd frontend
+   python3 -m http.server 3000
+   ```
+   También sirve la extensión *Live Server* de VS Code (puerto `5500`).
+3. Agrega ese origen a `CORS_ALLOWED_ORIGINS` en el `.env` y reinicia el backend:
+   ```
+   CORS_ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:5500
+   ```
+4. Abre `http://localhost:3000` en el navegador.
+
+La URL de la API se configura en la primera línea de `frontend/app.js`:
+
+```js
+const API_BASE_URL = "http://localhost:8080/api";
+```
+
+> Para crear categorías y productos necesitas iniciar sesión con el usuario administrador definido en `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
 
 ---
 
