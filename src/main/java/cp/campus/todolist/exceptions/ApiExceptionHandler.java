@@ -1,6 +1,7 @@
 package cp.campus.todolist.exceptions;
 
 import jakarta.validation.ConstraintViolationException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -43,5 +44,29 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
                 HttpStatus.UNAUTHORIZED,
                 "Credenciales inválidas"
         );
+    }
+
+    @ExceptionHandler(IllegalStateException.class)
+    public ProblemDetail manejarConflicto(
+            IllegalStateException exception
+    ) {
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                exception.getMessage()
+        );
+        problema.setTitle("Conflicto con el estado del recurso");
+        return problema;
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ProblemDetail manejarIntegridadDatos(
+            DataIntegrityViolationException exception
+    ) {
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                "La operación viola una restricción de integridad de datos"
+        );
+        problema.setTitle("Conflicto de datos");
+        return problema;
     }
 }

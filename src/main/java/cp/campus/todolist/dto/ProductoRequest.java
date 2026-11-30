@@ -1,6 +1,5 @@
 package cp.campus.todolist.dto;
 
-import cp.campus.todolist.entity.Categoria;
 import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;

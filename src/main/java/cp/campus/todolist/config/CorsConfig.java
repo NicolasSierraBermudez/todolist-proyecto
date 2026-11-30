@@ -23,7 +23,7 @@ public class CorsConfig {
 
         configuration.setAllowedHeaders(List.of("Authorization","Content-Type","Accept"));
 
-        configuration.setAllowedMethods(List.of("GET","POST"));
+        configuration.setAllowedMethods(List.of("GET","POST","PUT","DELETE","OPTIONS"));
 
         configuration.setExposedHeaders(List.of("Location","WWW-Authenticate"));
 

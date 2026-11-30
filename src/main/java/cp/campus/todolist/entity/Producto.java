@@ -31,4 +31,10 @@ public class Producto {
         this.precio = precio;
         this.categoria = categoria;
     }
+
+    public void actualizar(String nombre, BigDecimal precio, Categoria categoria) {
+        this.nombre = nombre;
+        this.precio = precio;
+        this.categoria = categoria;
+    }
 }

@@ -4,6 +4,7 @@ import cp.campus.todolist.dto.CategoriaRequest;
 import cp.campus.todolist.dto.CategoriaResponse;
 import cp.campus.todolist.entity.Categoria;
 import cp.campus.todolist.repository.CategoriaRepository;
+import cp.campus.todolist.repository.ProductoRepository;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -20,9 +21,12 @@ import java.util.Optional;
 public class CategoriaService {
 
     private final CategoriaRepository categoriaRepository;
+    private final ProductoRepository productoRepository;
 
-    public CategoriaService(CategoriaRepository categoriaRepository) {
+    public CategoriaService(CategoriaRepository categoriaRepository,
+                            ProductoRepository productoRepository) {
         this.categoriaRepository = categoriaRepository;
+        this.productoRepository = productoRepository;
     }
 
     @Transactional
@@ -44,6 +48,31 @@ public class CategoriaService {
 
     public Optional<CategoriaResponse> buscarPorId(@NotNull @Positive Long id){
         return categoriaRepository.findById(id).map(this::toResponse);
+    }
+
+    @Transactional
+    public Optional<CategoriaResponse> actualizar(@NotNull @Positive Long id,
+                                                  @NotNull @Valid CategoriaRequest request){
+        return categoriaRepository.findById(id)
+                .map(categoria -> {
+                    categoria.actualizar(request.nombre().strip());
+                    return toResponse(categoria);
+                });
+    }
+
+    @Transactional
+    public boolean eliminar(@NotNull @Positive Long id){
+        if (!categoriaRepository.existsById(id)) {
+            return false;
+        }
+
+        if (productoRepository.existsByCategoria_Id(id)) {
+            throw new IllegalStateException(
+                    "No se puede eliminar la categoria porque tiene productos asociados");
+        }
+
+        categoriaRepository.deleteById(id);
+        return true;
     }
 
     private CategoriaResponse toResponse(Categoria categoria){

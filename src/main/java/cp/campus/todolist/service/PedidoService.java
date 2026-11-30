@@ -125,6 +125,16 @@ public class PedidoService {
                 .toList();
     }
 
+    @Transactional
+    @PreAuthorize("hasRole('ADMIN')")
+    public boolean eliminar(@NotNull @Positive Long id) {
+        if (!pedidoRepository.existsById(id)) {
+            return false;
+        }
+        pedidoRepository.deleteById(id);
+        return true;
+    }
+
     private PedidoResponse toResponse(Pedido pedido) {
         List<DetallePedidoResponse> detalles =
                 pedido.getDetalles()

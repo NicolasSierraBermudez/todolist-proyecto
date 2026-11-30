@@ -1,9 +1,29 @@
-HELP.md
-.gradle
+### Variables de entorno / secretos ###
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+### Gradle ###
+.gradle/
 build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/
+
+### Java ###
+*.class
+*.log
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+### Spring Boot ###
+HELP.md
 
 ### STS ###
 .apt_generated
@@ -18,14 +38,13 @@ bin/
 !**/src/test/**/bin/
 
 ### IntelliJ IDEA ###
-.idea
+.idea/
 *.iws
 *.iml
 *.ipr
 out/
 !**/src/main/**/out/
 !**/src/test/**/out/
-.env
 
 ### NetBeans ###
 /nbproject/private/
@@ -36,3 +55,7 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### Sistema operativo ###
+.DS_Store
+Thumbs.db

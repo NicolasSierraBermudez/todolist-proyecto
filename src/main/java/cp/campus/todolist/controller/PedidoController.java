@@ -109,4 +109,18 @@ public class PedidoController {
                 pedidoService.listarMios()
         );
     }
+
+    @DeleteMapping("/{id}")
+    @Operation(summary = "Eliminar un pedido (solo ADMIN)")
+    @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "Recurso eliminado"),
+            @ApiResponse(responseCode = "404", description = "Recurso inexistente", content = @Content)
+    })
+    public ResponseEntity<Void> eliminar(
+            @PathVariable("id") @Positive Long id
+    ) {
+        return pedidoService.eliminar(id)
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
+    }
 }

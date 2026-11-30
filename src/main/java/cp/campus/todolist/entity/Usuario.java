@@ -38,10 +38,17 @@ public class Usuario {
     private boolean vip;
 
     public Usuario(String nombre, String email, String passwordHash) {
+        this(nombre, email, passwordHash, Rol.CLIENTE);
+    }
+
+    public Usuario(String nombre, String email, String passwordHash, Rol rol) {
+        if (rol == null) {
+            throw new IllegalArgumentException("El rol es obligatorio");
+        }
         this.nombre = nombre;
         this.email = email;
         this.passwordHash = passwordHash;
-        this.rol = Rol.CLIENTE;
+        this.rol = rol;
         this.vip = false;
     }
 }

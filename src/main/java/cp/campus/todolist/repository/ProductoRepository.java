@@ -3,7 +3,6 @@ package cp.campus.todolist.repository;
 import cp.campus.todolist.entity.Producto;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -20,7 +19,9 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
     Optional<Producto> findById(Long id);
 
     @EntityGraph(attributePaths = "categoria")
-    List<Producto> findByCategoria_Id(Long CategoriaId);
+    List<Producto> findByCategoria_Id(Long categoriaId);
+
+    boolean existsByCategoria_Id(Long categoriaId);
 
     @EntityGraph(attributePaths = "categoria")
     Optional<Producto> findByNombre(String nombre);

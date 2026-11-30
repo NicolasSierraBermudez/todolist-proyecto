@@ -97,4 +97,31 @@ public class CategoriaController {
                 .map(ResponseEntity::ok)
                 .orElseGet(()->ResponseEntity.notFound().build());
     }
+
+    @PutMapping("/{id}")
+    @Operation(summary = "Actualizar Categoria")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Recurso actualizado"),
+            @ApiResponse(responseCode = "400", description = "Datos invalidos", content = @Content),
+            @ApiResponse(responseCode = "404", description = "Recurso no encontrado", content = @Content)
+    })
+    public ResponseEntity<CategoriaResponse> actualizar(@PathVariable @Positive Long id,
+                                                        @Valid @RequestBody CategoriaRequest request){
+        return categoriaService.actualizar(id, request)
+                .map(ResponseEntity::ok)
+                .orElseGet(()->ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}")
+    @Operation(summary = "Eliminar Categoria")
+    @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "Recurso eliminado"),
+            @ApiResponse(responseCode = "404", description = "Recurso no encontrado", content = @Content),
+            @ApiResponse(responseCode = "409", description = "La categoria tiene productos asociados", content = @Content)
+    })
+    public ResponseEntity<Void> eliminar(@PathVariable @Positive Long id){
+        return categoriaService.eliminar(id)
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
+    }
 }

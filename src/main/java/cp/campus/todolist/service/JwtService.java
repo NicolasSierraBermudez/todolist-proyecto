@@ -1,6 +1,5 @@
 package cp.campus.todolist.service;
 
-import com.nimbusds.jwt.JWTClaimsSet;
 import cp.campus.todolist.dto.TokenResponse;
 import cp.campus.todolist.entity.Usuario;
 import org.springframework.beans.factory.annotation.Value;
@@ -28,7 +27,7 @@ public class JwtService {
                       @Value("${app.jwt.ttl-seconds}") long ttlSeconds) {
         if(ttlSeconds <= 0 || ttlSeconds > 3600){
             throw new IllegalArgumentException(
-                    "La duracion JWT debe estar entr 1 y 3600 segundos");
+                    "La duracion JWT debe estar entre 1 y 3600 segundos");
         }
         this.encoder = encoder;
         this.issuer = issuer;
