@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda — Gestión de Pedidos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">🛒 Gestión de Pedidos</div>
+    <nav id="nav" class="nav oculto">
+        <button class="nav-btn activo" data-seccion="categorias">Categorías</button>
+        <button class="nav-btn" data-seccion="productos">Productos</button>
+        <button class="nav-btn" data-seccion="pedidos">Pedidos</button>
+    </nav>
+    <div id="sesion" class="sesion oculto">
+        <span id="usuario-info"></span>
+        <button id="btn-logout" class="btn btn-secundario btn-sm">Cerrar sesión</button>
+    </div>
+</header>
+
+<div id="mensaje" class="mensaje oculto" role="alert"></div>
+
+<main class="contenedor">
+    <!-- ================= AUTENTICACIÓN ================= -->
+    <section id="seccion-auth" class="auth">
+        <div class="tarjeta auth-tarjeta">
+            <div class="tabs">
+                <button class="tab activo" data-tab="login">Iniciar sesión</button>
+                <button class="tab" data-tab="registro">Registrarse</button>
+            </div>
+
+            <form id="form-login" class="form">
+                <label>Correo electrónico
+                    <input type="email" name="email" required maxlength="254" autocomplete="email">
+                </label>
+                <label>Contraseña
+                    <input type="password" name="password" required maxlength="72" autocomplete="current-password">
+                </label>
+                <button type="submit" class="btn btn-primario">Entrar</button>
+            </form>
+
+            <form id="form-registro" class="form oculto">
+                <label>Nombre
+                    <input type="text" name="nombre" required maxlength="150" autocomplete="name">
+                </label>
+                <label>Correo electrónico
+                    <input type="email" name="email" required maxlength="254" autocomplete="email">
+                </label>
+                <label>Contraseña <small>(mínimo 12 caracteres)</small>
+                    <input type="password" name="password" required minlength="12" maxlength="72" autocomplete="new-password">
+                </label>
+                <button type="submit" class="btn btn-primario">Crear cuenta</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ================= CATEGORÍAS ================= -->
+    <section id="seccion-categorias" class="seccion oculto">
+        <div class="seccion-cabecera">
+            <h2>Categorías</h2>
+            <button class="btn btn-secundario btn-sm" data-recargar="categorias">↻ Recargar</button>
+        </div>
+
+        <form id="form-categoria" class="tarjeta form form-inline solo-admin">
+            <input type="hidden" name="entidadId">
+            <label>Nombre
+                <input type="text" name="nombre" required maxlength="100" placeholder="Ej: Bebidas">
+            </label>
+            <div class="acciones">
+                <button type="submit" class="btn btn-primario">Guardar</button>
+                <button type="button" class="btn btn-secundario oculto" data-cancelar="categoria">Cancelar</button>
+            </div>
+        </form>
+
+        <div class="tarjeta">
+            <table class="tabla">
+                <thead><tr><th>ID</th><th>Nombre</th><th class="solo-admin">Acciones</th></tr></thead>
+                <tbody id="tabla-categorias"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ================= PRODUCTOS ================= -->
+    <section id="seccion-productos" class="seccion oculto">
+        <div class="seccion-cabecera">
+            <h2>Productos</h2>
+            <div class="filtros">
+                <label>Filtrar por categoría
+                    <select id="filtro-categoria"><option value="">Todas</option></select>
+                </label>
+                <button class="btn btn-secundario btn-sm" data-recargar="productos">↻ Recargar</button>
+            </div>
+        </div>
+
+        <form id="form-producto" class="tarjeta form form-inline solo-admin">
+            <input type="hidden" name="entidadId">
+            <label>Nombre
+                <input type="text" name="nombre" required maxlength="150" placeholder="Ej: Agua mineral">
+            </label>
+            <label>Precio
+                <input type="number" name="precio" required min="0.01" step="0.01" placeholder="0.00">
+            </label>
+            <label>Categoría
+                <select name="categoriaId" required></select>
+            </label>
+            <div class="acciones">
+                <button type="submit" class="btn btn-primario">Guardar</button>
+                <button type="button" class="btn btn-secundario oculto" data-cancelar="producto">Cancelar</button>
+            </div>
+        </form>
+
+        <div class="tarjeta">
+            <table class="tabla">
+                <thead><tr><th>ID</th><th>Nombre</th><th>Precio</th><th>Categoría</th><th class="solo-admin">Acciones</th></tr></thead>
+                <tbody id="tabla-productos"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ================= PEDIDOS ================= -->
+    <section id="seccion-pedidos" class="seccion oculto">
+        <div class="seccion-cabecera">
+            <h2>Pedidos</h2>
+            <button class="btn btn-secundario btn-sm" data-recargar="pedidos">↻ Recargar</button>
+        </div>
+
+        <form id="form-pedido" class="tarjeta form">
+            <h3>Nuevo pedido</h3>
+            <div class="form-inline">
+                <label>Producto
+                    <select id="pedido-producto"></select>
+                </label>
+                <label>Cantidad
+                    <input type="number" id="pedido-cantidad" min="1" max="10000" value="1">
+                </label>
+                <div class="acciones">
+                    <button type="button" id="btn-agregar-linea" class="btn btn-secundario">+ Agregar</button>
+                </div>
+            </div>
+            <table class="tabla">
+                <thead><tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Importe</th><th></th></tr></thead>
+                <tbody id="tabla-carrito"></tbody>
+                <tfoot><tr><th colspan="3">Total estimado</th><th id="carrito-total">$0.00</th><th></th></tr></tfoot>
+            </table>
+            <p class="nota">El total final lo calcula el servidor (incluye descuento VIP si aplica).</p>
+            <button type="submit" class="btn btn-primario">Confirmar pedido</button>
+        </form>
+
+        <div class="tarjeta">
+            <h3 id="titulo-pedidos">Mis pedidos</h3>
+            <div id="lista-pedidos" class="lista-pedidos"></div>
+        </div>
+    </section>
+</main>
+
+<footer class="pie">
+    API: <code id="api-url"></code> · <a id="swagger-link" target="_blank" rel="noopener">Swagger UI</a>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
